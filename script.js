@@ -1,25 +1,25 @@
 
-function renderMenu(){
- document.getElementById("menuGrid").innerHTML=MENU.map((x,i)=>`
- <article class="menu-card">
-  <div>
-   <div class="menu-icon">${x.icon}</div>
-   <h3>${x.name}</h3>
-   <small>${x.note}</small>
-  </div>
-  <div class="menu-bottom">
-   <span class="menu-price">${x.price===null?"Custom":money(x.price)}</span>
-   <button class="add-menu-item" data-index="${i}">+ Add to bill</button>
-  </div>
- </article>`).join("");
+function renderSettlement(){
+ const total=data.expenses.reduce((s,x)=>s+x.amount,0);
+ const paid=Object.fromEntries(MEMBERS.map(n=>[n,0]));
+ const share=Object.fromEntries(MEMBERS.map(n=>[n,0]));
 
- document.querySelectorAll(".add-menu-item").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-   const item=MENU[Number(btn.dataset.index)];
-   document.getElementById("expenseTitle").value=item.name;
-   document.getElementById("expenseAmount").value=item.price??"";
-   document.getElementById("expenseAmount").focus();
-   toast(item.price===null?"Price enter karo!":"Item selected!");
-  });
+ data.expenses.forEach(x=>{
+  paid[x.payer]+=x.amount;
+  const perPerson=x.amount/x.split;
+  MEMBERS.slice(0,x.split).forEach(n=>share[n]+=perPerson);
  });
+
+ document.getElementById("settlement").innerHTML=`
+ <h3>Friends Settlement</h3>
+ <p>Total Bill: <b>${money(total)}</b></p>
+ ${MEMBERS.map(n=>{
+  const balance=paid[n]-share[n];
+  return `<div class="balance-row">
+   <span><b>${n}</b><br>
+   <small>Paid: ${money(paid[n])} · Share: ${money(share[n])}</small></span>
+   <b>${balance>=0?"+":"-"}${money(Math.abs(balance))}</b>
+  </div>`;
+ }).join("")}
+ `;
 }
