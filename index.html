@@ -1,33 +1,164 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#e31837"><title>FIVE BITES | BREAK 10</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e31837">
+<title>FIVE BITES | BREAK 10</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
-<a class="brand" href="#home"><span class="brand-mark">BREAK <b>10</b></span><span class="brand-sub">FIVE BITES</span></a>
-<button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
-<nav id="mainNav"><a href="#home">Home</a><a href="#menu">Menu</a><a href="#treat">Treat draw</a><a href="#expenses">Expenses</a><a href="#history">History</a></nav>
+  <a class="brand" href="#home">
+    <span class="brand-mark">BREAK <b>10</b></span>
+    <span class="brand-sub">FIVE BITES</span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+  <nav id="mainNav">
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#treat">Treat draw</a>
+    <a href="#expenses">Expenses</a>
+    <a href="#history">History</a>
+  </nav>
 </header>
+
 <main>
-<section class="hero" id="home"><div class="hero-copy"><p class="eyebrow">THE OFFICIAL 10 AM BREAK CLUB</p><h1>GOOD FOOD.<br><span>GOOD FRIENDS.</span><br>NO BILL JHOL.</h1><p class="hero-note">College: 7 AM – 12 PM <i></i> Break time: 10 AM</p><a class="btn btn-light" href="#menu">EXPLORE THE MENU →</a></div><div class="hero-stamp"><span>THE</span><strong>BREAK<br>10</strong><span>CREW</span></div></section>
-<section class="section"><div class="section-heading"><div><p class="eyebrow red">THE CREW</p><h2>Five friends. One break.</h2></div><span class="pill">ADMIN: NADIM</span></div><div class="crew-grid" id="crewGrid"></div></section>
-<section class="section menu-section" id="menu"><div class="section-heading"><div><p class="eyebrow red">WHAT'S ON THE TABLE?</p><h2>Break-time menu</h2></div><span class="section-kicker">MENU / 01</span></div><div class="menu-grid" id="menuGrid"></div><p class="small-note">Prices are sample amounts. Update them to match your regular shop.</p></section>
-<section class="treat-section" id="treat"><div class="treat-left"><p class="eyebrow">THE BIG QUESTION</p><h2>WHO'S<br>TREATING<br><span>TODAY?</span></h2><p>Random draw. Fair turns. No arguments.</p></div><div class="draw-card"><p class="eyebrow red">NEXT TREAT DRAW</p><div class="draw-result" id="drawResult">READY?</div><p class="draw-info" id="drawInfo">One name per cycle. No repeats until all five have had a turn.</p><button class="btn btn-red" id="drawBtn">DRAW A NAME</button><p class="small-note" id="cycleInfo">Cycle 1 · 5 names remaining</p></div></section>
-<section class="section" id="expenses"><div class="section-heading"><div><p class="eyebrow red">KEEP IT CLEAR</p><h2>Expense desk</h2></div><span class="section-kicker">MONEY / 02</span></div>
-<div class="expense-layout"><form class="panel form-panel" id="expenseForm"><h3>ADD A GROUP EXPENSE</h3>
-<label>Who paid?<select id="payer" required></select></label><label>What was it for?<input id="expenseTitle" type="text" placeholder="e.g. Medu vada + chai" required maxlength="60"></label>
-<label>Amount (₹)<input id="expenseAmount" type="number" min="1" step="0.01" placeholder="e.g. 150" required></label>
-<label>Split between<select id="splitCount"><option value="5">All 5 friends equally</option><option value="4">4 friends</option><option value="3">3 friends</option><option value="2">2 friends</option></select></label>
-<button class="btn btn-red full" type="submit">SAVE EXPENSE</button></form>
-<div class="panel totals-panel"><p class="eyebrow red">GROUP SPENDING</p><div class="total-amount" id="totalSpend">₹0</div><p class="muted">Total recorded expenses on this device</p><div class="member-balances" id="memberBalances"></div></div></div>
-<div class="panel transactions-panel"><div class="table-title"><h3>RECENT TRANSACTIONS</h3><button class="text-button" id="clearExpenses">Clear all</button></div><div id="expenseList" class="expense-list"><p class="empty">No expenses added yet.</p></div></div></section>
-<section class="section history-section" id="history"><div class="section-heading"><div><p class="eyebrow red">THE RECEIPTS DON'T LIE</p><h2>Break history</h2></div><span class="section-kicker">LOG / 03</span></div>
-<div class="history-grid"><div class="panel"><h3>TREAT DRAW HISTORY</h3><div id="treatHistory" class="history-list"><p class="empty">No draws yet. Make the first one!</p></div></div><div class="panel"><h3>QUICK STATS</h3><div id="quickStats" class="stats-list"></div></div></div></section>
-<section class="admin-note"><div><p class="eyebrow">CONTROL ROOM</p><h2>Admin desk</h2><p>Nadim manages the menu, draw and expense records.</p></div><span class="admin-badge">NADIM / ADMIN</span></section>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <p class="eyebrow">THE OFFICIAL 10 AM BREAK CLUB</p>
+    <h1>GOOD FOOD.<br><span>GOOD FRIENDS.</span><br>NO BILL JHOL.</h1>
+    <p class="hero-note">College: 7 AM – 12 PM <i></i> Break time: 10 AM</p>
+    <a class="btn btn-light" href="#menu">EXPLORE THE MENU →</a>
+  </div>
+  <div class="hero-stamp">
+    <span>THE</span><strong>BREAK<br>10</strong><span>CREW</span>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <div><p class="eyebrow red">THE CREW</p><h2>Five friends. One break.</h2></div>
+    <span class="pill">ADMIN: NADIM</span>
+  </div>
+  <div class="crew-grid" id="crewGrid"></div>
+</section>
+
+<section class="section menu-section" id="menu">
+  <div class="section-heading">
+    <div><p class="eyebrow red">WHAT'S ON THE TABLE?</p><h2>Break-time menu</h2></div>
+    <span class="section-kicker">MENU / 01</span>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+  <p class="small-note">Fixed prices are shown where confirmed. Add your own price for other items.</p>
+</section>
+
+<section class="treat-section" id="treat">
+  <div class="treat-left">
+    <p class="eyebrow">THE BIG QUESTION</p>
+    <h2>WHO'S<br>TREATING<br><span>TODAY?</span></h2>
+    <p>Random draw. Fair turns. No arguments.</p>
+  </div>
+  <div class="draw-card">
+    <p class="eyebrow red">NEXT TREAT DRAW</p>
+    <div class="draw-result" id="drawResult">READY?</div>
+    <p class="draw-info" id="drawInfo">One name per cycle. No repeats until all five have had a turn.</p>
+    <button class="btn btn-red" id="drawBtn">DRAW A NAME</button>
+    <p class="small-note" id="cycleInfo">Cycle 1 · 5 names remaining</p>
+  </div>
+</section>
+
+<section class="section" id="expenses">
+  <div class="section-heading">
+    <div><p class="eyebrow red">KEEP IT CLEAR</p><h2>Expense desk</h2></div>
+    <span class="section-kicker">MONEY / 02</span>
+  </div>
+
+  <div class="expense-layout">
+    <form class="panel form-panel" id="expenseForm">
+      <h3>ADD A GROUP EXPENSE</h3>
+      <label>Who paid?
+        <select id="payer" required></select>
+      </label>
+      <label>What was it for?
+        <input id="expenseTitle" type="text" placeholder="e.g. Medu vada + chai" required maxlength="60">
+      </label>
+      <label>Amount (₹)
+        <input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 150" required>
+      </label>
+      <div class="participant-heading">
+        <strong>Who shared this bill?</strong>
+        <button type="button" class="text-button" id="selectAllMembers">Select all</button>
+      </div>
+      <div id="participantList" class="participant-list"></div>
+      <p class="small-note">The bill will be divided equally among selected friends.</p>
+      <button class="btn btn-red full" type="submit">SAVE EXPENSE</button>
+    </form>
+
+    <div class="panel totals-panel">
+      <p class="eyebrow red">GROUP SPENDING</p>
+      <div class="total-amount" id="totalSpend">₹0</div>
+      <p class="muted">Total recorded expenses on this device</p>
+      <div class="member-balances" id="memberBalances"></div>
+    </div>
+  </div>
+
+  <div class="panel settlement-panel">
+    <p class="eyebrow red">FINAL HISAB</p>
+    <h3>FRIENDS SETTLEMENT</h3>
+    <p class="muted">Positive balance means the friend should receive money. Negative means they owe money.</p>
+    <div id="settlement"></div>
+    <div id="transferList" class="transfer-list"></div>
+  </div>
+
+  <div class="panel transactions-panel">
+    <div class="table-title">
+      <h3>RECENT TRANSACTIONS</h3>
+      <button class="text-button" id="clearExpenses" type="button">Clear all</button>
+    </div>
+    <div id="expenseList" class="expense-list">
+      <p class="empty">No expenses added yet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section history-section" id="history">
+  <div class="section-heading">
+    <div><p class="eyebrow red">THE RECEIPTS DON'T LIE</p><h2>Break history</h2></div>
+    <span class="section-kicker">LOG / 03</span>
+  </div>
+  <div class="history-grid">
+    <div class="panel">
+      <h3>TREAT DRAW HISTORY</h3>
+      <div id="treatHistory" class="history-list">
+        <p class="empty">No draws yet. Make the first one!</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>QUICK STATS</h3>
+      <div id="quickStats" class="stats-list"></div>
+    </div>
+  </div>
+</section>
+
+<section class="admin-note">
+  <div>
+    <p class="eyebrow">CONTROL ROOM</p>
+    <h2>Admin desk</h2>
+    <p>Nadim manages the menu, draw and expense records.</p>
+  </div>
+  <span class="admin-badge">NADIM / ADMIN</span>
+</section>
 </main>
-<footer><div class="footer-logo">BREAK <b>10</b></div><p>FIVE BITES · THE 10 AM BREAK CLUB</p><small>Made for five friends. Keep it fair, keep it tasty.</small></footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div><script src="script.js"></script>
-</body></html>
+
+<footer>
+  <div class="footer-logo">BREAK <b>10</b></div>
+  <p>FIVE BITES · THE 10 AM BREAK CLUB</p>
+  <small>Made for five friends. Keep it fair, keep it tasty.</small>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
